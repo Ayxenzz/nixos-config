@@ -13,6 +13,7 @@
       ../../modules/nixos/audio
       ../../modules/nixos/nix
       ../../modules/nixos/performance
+      ../../users/ban
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -75,13 +76,13 @@
   # services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.ban = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+  # users.users.ban = {
+  #   isNormalUser = true;
+  #   extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
   #  packages = with pkgs; [
   #  tree
   # ];
-  };
+  # };
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
