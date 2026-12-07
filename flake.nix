@@ -22,7 +22,7 @@
 					home-manager = {
 						useGlobalPkgs = true;
 						useUserPackages = true;
-						users.ban = import ./home.nix;
+						users.ban = import ./users/ban/home.nix;
 						backupFileExtension = "backup";
 						extraSpecialArgs = { inherit inputs; };
 					};
