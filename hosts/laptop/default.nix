@@ -10,6 +10,7 @@
       ./hardware.nix
       ../../modules/nixos/performance
       ../../modules/nixos/networking
+      ../../modules/nixos/audio
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -71,13 +72,13 @@
   # Enable sound.
   # services.pulseaudio.enable = true;
   # OR
-  services.pipewire = {
-    enable = true;
-    pulse.enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    jack.enable = true;
-  };
+  # services.pipewire = {
+  #   enable = true;
+  #   pulse.enable = true;
+  #   alsa.enable = true;
+  #   alsa.support32Bit = true;
+  #   jack.enable = true;
+  # };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
