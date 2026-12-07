@@ -8,14 +8,15 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware.nix
-      ../../modules/nixos/performance
+      ../../modules/nixos/boot/systemd-boot-uefi.nix
       ../../modules/nixos/networking
       ../../modules/nixos/audio
+      ../../modules/nixos/performance
     ];
 
   # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  # boot.loader.systemd-boot.enable = true;
+  # boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "nixos"; # Define your hostname.
 
