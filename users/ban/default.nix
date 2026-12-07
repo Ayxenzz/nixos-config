@@ -1,10 +1,9 @@
-{ ... }:
+{ username, ... }:
 
 {
-  users.users.ban = {
+  users.users.${username} = {
     isNormalUser = true;
     extraGroups = [
-      # Allows user to use sudo
       "wheel"
     ];
   };
