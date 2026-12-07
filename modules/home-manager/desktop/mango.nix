@@ -9,7 +9,7 @@
 
   xdg.configFile."mango" = {
     source = config.lib.file.mkOutOfStoreSymlink
-      "/home/ban/nixos-dotfiles/config/mango/";
+      "${config.home.homeDirectory}/nixos-dotfiles/config/mango/";
 
     recursive = true;
   };
