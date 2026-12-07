@@ -7,7 +7,7 @@
 {
   imports =
     [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+      ./hardware.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -20,6 +20,7 @@
   networking.networkmanager.enable = true;
 
   hardware.facter.reportPath = ./facter.json;
+
   zramSwap = {
     enable = true;
     algorithm = "zstd";

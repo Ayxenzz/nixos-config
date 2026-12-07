@@ -30,6 +30,7 @@
 		fuzzel
 		btop
 		unzip
+		tree
 	];
 
 

@@ -1,0 +1,21 @@
+
+# Temporary files
+*.swp
+*.tmp
+*~
+
+# Nix build results
+result
+result-*
+
+# Secrets
+secrets/
+*.secret
+.env
+.env.*
+
+# SSH private keys
+*.pem
+id_rsa
+id_ed25519
+
