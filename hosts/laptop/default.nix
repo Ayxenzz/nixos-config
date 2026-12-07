@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware.nix
       ../../modules/nixos/performance
+      ../../modules/nixos/networking
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -18,7 +19,7 @@
   networking.hostName = "nixos"; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
+  # networking.networkmanager.enable = true;
 
   hardware.facter.reportPath = ./facter.json;
 
