@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware.nix
+      ../../modules/nixos/performance
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -21,12 +22,6 @@
 
   hardware.facter.reportPath = ./facter.json;
 
-  zramSwap = {
-    enable = true;
-    algorithm = "zstd";
-    memoryPercent = 100;
-    priority = 100;
-  };
   swapDevices = lib.mkForce [
     {
       device = "/dev/disk/by-uuid/5b72d480-192c-4e4d-95f2-75204bb7cbf7";
@@ -35,21 +30,6 @@
   ];
 
   fileSystems."/".options = [ "noatime" ];
-  boot.tmp = {
-    useTmpfs = true;
-    tmpfsSize = "25%";
-  };
-
-  services.earlyoom = {
-    enable = true;
-    freeMemThreshold = 5;
-    freeSwapThreshold = 10;
-  };
-
-  boot.kernel.sysctl = {
-    "vm.swappiness" = 150;
-    "vm.page-cluster" = 0;
-  };
 
   nix = {
     settings.auto-optimise-store = true;
