@@ -1,10 +1,10 @@
-{ ... }:
+{ osConfig, ... }:
 
 {
   programs.bash = {
     enable = true;
     shellAliases = {
-      nrsfc = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos";
+      nrsfc = "sudo nixos-rebuild switch --flake ${osConfig.mySystem.configDirectory}#nixos";
     };
   };
 }

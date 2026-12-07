@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ config, inputs, osConfig, ... }:
 
 {
   imports = [
@@ -9,7 +9,7 @@
 
   xdg.configFile."mango" = {
     source = config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/nixos-dotfiles/config/mango/";
+      "${osConfig.mySystem.configDirectory}/config/mango/";
 
     recursive = true;
   };

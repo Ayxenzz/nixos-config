@@ -6,7 +6,9 @@
 
 {
   imports =
-    [ # Include the results of the hardware scan.
+    [ 
+      ../../modules/nixos/options.nix
+      # Include the results of the hardware scan.
       ./hardware.nix
       ../../modules/nixos/boot/systemd-boot-uefi.nix
       ../../modules/nixos/networking
@@ -16,6 +18,8 @@
       ../../users/ban
       ../../modules/nixos/desktop/fonts.nix
     ];
+
+  mySystem.configDirectory = "/home/ban/nixos-dotfiles";
 
   # Use the systemd-boot EFI boot loader.
   # boot.loader.systemd-boot.enable = true;
