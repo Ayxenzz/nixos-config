@@ -15,9 +15,7 @@
       ../../modules/nixos/audio
       ../../modules/nixos/nix
       ../../modules/nixos/performance
-      (import ../../users/ban {
-        username = "ban";
-      })
+      ../../users
       ../../modules/nixos/desktop/fonts.nix
     ];
 

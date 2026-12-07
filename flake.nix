@@ -22,12 +22,6 @@
 					home-manager = {
 						useGlobalPkgs = true;
 						useUserPackages = true;
-						users.ban = {
-							imports = [
-								./users/ban/home.nix
-							];
-							_module.args.username = "ban";
-						};
 						backupFileExtension = "backup";
 						extraSpecialArgs = { inherit inputs; };
 					};
