@@ -1,19 +1,27 @@
 { config, lib, pkgs, ... }:
 
 {
-  imports =
-    [ 
-      ../../modules/nixos/options.nix
-      ./hardware.nix
-      ../../modules/nixos/boot/systemd-boot-uefi.nix
-      ../../modules/nixos/networking
-      ../../modules/nixos/audio
-      ../../modules/nixos/nix
-      ../../modules/nixos/performance
-      ../../users/ban.nix
-      ../../users/guest.nix
-      ../../modules/nixos/desktop/fonts.nix
-    ];
+  imports = [
+    # Hardware
+    ./hardware.nix
+
+    # Custom options
+    ../../modules/nixos/options.nix
+
+    # User accounts
+    ../../users/ban.nix
+    ../../users/guest.nix
+
+    # System configuration
+    ../../system-config/boot/systemd-boot-uefi.nix
+    ../../system-config/networking/network-manager.nix
+    ../../system-config/audio/pipewire.nix
+    ../../system-config/desktop/fonts.nix
+    ../../system-config/nix.nix
+    ../../system-config/memory/zram.nix
+    ../../system-config/memory/earlyoom.nix
+    ../../system-config/storage/tmpfs.nix
+  ];
 
 home-manager.users.ban.imports = [
   ../../user-config/ban/base.nix
