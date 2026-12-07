@@ -2,6 +2,7 @@
 
 {
 	imports = [
+		./modules/home-manager/shell/bash.nix
 		inputs.mango.hmModules.mango
 	];
 
@@ -9,13 +10,6 @@
 	home.homeDirectory = "/home/ban";
 	programs.git.enable = true;
 	home.stateVersion = "26.05";
-	programs.bash = {
-		enable = true;
-		shellAliases = {
-			nrsfc = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos";
-		};
-	};
-
 
 	wayland.windowManager.mango.enable = true;
 	xdg.configFile."mango" = {
