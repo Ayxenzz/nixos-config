@@ -1,8 +1,19 @@
-{ ... }:
+{ pkgs, osConfig, ... }:
 
 {
-  imports = [
-    ../../modules/home-manager/shell/bash.nix
-    ../../modules/home-manager/packages/default.nix
+  home.packages = with pkgs; [
+    git
+    vim
+    btop
+    unzip
+    tree
   ];
+
+  programs.bash = {
+    enable = true;
+
+    shellAliases = {
+      nrsfc = "sudo nixos-rebuild switch --flake ${osConfig.mySystem.configDirectory}#nixos";
+    };
+  };
 }
