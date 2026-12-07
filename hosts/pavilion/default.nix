@@ -15,24 +15,16 @@
       ../../modules/nixos/desktop/fonts.nix
     ];
 
+home-manager.users.ban.imports = [
+  ../../user-config/ban/base.nix
+  ../../user-config/ban/tools.nix
+  ../../user-config/ban/environment.nix
+];
 
-home-manager.users.ban = {
-  imports = [
-    ../../users/ban/home.nix
-    ../../profiles/home-manager/desktop.nix
-  ];
-
-  _module.args.username = "ban";
-};
-
-home-manager.users.guest = {
-  imports = [
-    ../../users/guest/home.nix
-    ../../profiles/home-manager/minimal.nix
-  ];
-
-  _module.args.username = "guest";
-};
+home-manager.users.guest.imports = [
+  ../../user-config/guest/base.nix
+  ../../user-config/guest/tools.nix
+];
 
 
 
