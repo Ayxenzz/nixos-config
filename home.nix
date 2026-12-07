@@ -3,6 +3,7 @@
 {
 	imports = [
 		./modules/home-manager/shell/bash.nix
+		./modules/home-manager/terminal/default.nix
 		inputs.mango.hmModules.mango
 	];
 
@@ -20,7 +21,6 @@
 	home.packages = with pkgs; [
 		vim
 		git
-		alacritty
 		fuzzel
 		btop
 		unzip
