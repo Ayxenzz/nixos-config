@@ -1,23 +1,44 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
 { config, lib, pkgs, ... }:
 
 {
   imports =
     [ 
       ../../modules/nixos/options.nix
-      # Include the results of the hardware scan.
       ./hardware.nix
       ../../modules/nixos/boot/systemd-boot-uefi.nix
       ../../modules/nixos/networking
       ../../modules/nixos/audio
       ../../modules/nixos/nix
       ../../modules/nixos/performance
-      ../../users
+      ../../users/ban.nix
+      ../../users/guest.nix
       ../../modules/nixos/desktop/fonts.nix
     ];
+
+
+home-manager.users.ban = {
+  imports = [
+    ../../users/ban/home.nix
+    ../../profiles/home-manager/desktop.nix
+  ];
+
+  _module.args.username = "ban";
+};
+
+home-manager.users.guest = {
+  imports = [
+    ../../users/guest/home.nix
+    ../../profiles/home-manager/minimal.nix
+  ];
+
+  _module.args.username = "guest";
+};
+
+
+
+
+
+
 
   mySystem.configDirectory = "/home/ban/nixos-dotfiles";
 
@@ -41,7 +62,6 @@
 
   fileSystems."/".options = [ "noatime" ];
 
-  # Set your time zone.
   time.timeZone = "Asia/Singapore";
 
   # Configure network proxy if necessary
@@ -66,35 +86,8 @@
   # Enable CUPS to print documents.
   # services.printing.enable = true;
 
-  # Enable sound.
-  # services.pulseaudio.enable = true;
-  # OR
-  # services.pipewire = {
-  #   enable = true;
-  #   pulse.enable = true;
-  #   alsa.enable = true;
-  #   alsa.support32Bit = true;
-  #   jack.enable = true;
-  # };
-
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  # users.users.ban = {
-  #   isNormalUser = true;
-  #   extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-  #  packages = with pkgs; [
-  #  tree
-  # ];
-  # };
-
-  # List packages installed in system profile.
-  # You can use https://search.nixos.org/ to find more packages (and options).
-  # environment.systemPackages = with pkgs; [
-  #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #   wget
-  # ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
