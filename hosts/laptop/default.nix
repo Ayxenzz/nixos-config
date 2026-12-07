@@ -11,6 +11,7 @@
       ../../modules/nixos/boot/systemd-boot-uefi.nix
       ../../modules/nixos/networking
       ../../modules/nixos/audio
+      ../../modules/nixos/nix
       ../../modules/nixos/performance
     ];
 
@@ -33,17 +34,6 @@
   ];
 
   fileSystems."/".options = [ "noatime" ];
-
-  nix = {
-    settings.auto-optimise-store = true;
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 7d";
-    };
-  };
-
-
 
   # Set your time zone.
   time.timeZone = "Asia/Singapore";
@@ -103,8 +93,6 @@
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
