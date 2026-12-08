@@ -28,6 +28,11 @@
     ../../user-config/ban/environment.nix
   ];
 
+  # Prefer hardware-decodable video codecs on Intel HD 620.
+  home-manager.users.ban.programs.firefox.profiles.default.settings = {
+    "media.av1.enabled" = false;
+  };
+
   home-manager.users.guest.imports = [
     ../../user-config/guest/base.nix
     ../../user-config/guest/tools.nix
