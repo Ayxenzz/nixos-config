@@ -7,7 +7,7 @@
         "nix-command"
         "flakes"
       ];
-    auto-optimise-store = true;
+      auto-optimise-store = true;
     };
     gc = {
       automatic = true;
