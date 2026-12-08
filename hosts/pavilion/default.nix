@@ -48,6 +48,12 @@
 
   fileSystems."/".options = [ "noatime" ];
 
+  # Limit build concurrency on memory-constrained hardware.
+  nix.settings = {
+    max-jobs = 1;
+    cores = 2;
+  };
+
   # Regional settings
   time.timeZone = "Asia/Singapore";
 
