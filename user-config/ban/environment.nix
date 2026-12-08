@@ -17,9 +17,14 @@
   programs.alacritty.enable = true;
 
   # Application launcher
-  home.packages = with pkgs; [
-    fuzzel
-  ];
+  programs.fuzzel = {
+    enable = true;
+
+    settings.main = {
+      # Launch applications in independent systemd scopes.
+      launch-prefix = "systemd-run --user --scope --";
+    };
+  };
 
   # Firefox
   programs.firefox = {
