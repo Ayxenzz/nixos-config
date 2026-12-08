@@ -35,15 +35,13 @@
       name = "default";
       path = "rzx7kzj1.default";
       isDefault = true;
-
       settings = {
+        # Allow Firefox to unload inactive tabs under memory pressure.
         "browser.tabs.unloadOnLowMemory" = true;
+
+        # Use a higher low-memory threshold for memory-constrained systems.
+        # Provisional tuning; Firefox defaults to 200 MiB.
         "browser.low_commit_space_threshold_mb" = 400;
-        "browser.cache.disk.enable" = false;
-        "browser.cache.memory.enable" = true;
-        "browser.cache.memory.capacity" = 131072;
-        "browser.sessionstore.interval" = 60000;
-        "dom.ipc.processCount" = 4;
       };
     };
   };
