@@ -46,6 +46,9 @@
     }
   ];
 
+  # The installed drive does not support discard.
+  services.fstrim.enable = false;
+
   fileSystems."/".options = [ "noatime" ];
 
   # Limit build concurrency on memory-constrained hardware.
