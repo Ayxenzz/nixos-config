@@ -15,7 +15,7 @@
     ../../system-config/audio/pipewire.nix
     ../../system-config/desktop/fonts.nix
     ../../system-config/memory/zram.nix
-    ../../system-config/memory/earlyoom.nix
+    ../../system-config/memory/oomd.nix
     ../../system-config/storage/tmpfs.nix
     ../../system-config/nix.nix
   ];
