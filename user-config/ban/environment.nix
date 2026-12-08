@@ -44,14 +44,8 @@
         "browser.cache.memory.capacity" = 131072;
         "browser.sessionstore.interval" = 60000;
         "dom.ipc.processCount" = 4;
-        "media.ffmpeg.vaapi.enabled" = true;
-        "gfx.webrender.all" = true;
       };
     };
-  };
-
-  home.sessionVariables = {
-    MOZ_ENABLE_WAYLAND = "1";
   };
 
   # Brave Origin
