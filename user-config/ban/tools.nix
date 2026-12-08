@@ -1,4 +1,4 @@
-{ pkgs, osConfig, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -13,7 +13,7 @@
     enable = true;
 
     shellAliases = {
-      nrsfc = "sudo nixos-rebuild switch --flake ${osConfig.mySystem.configDirectory}#nixos";
+      nrsfc = "sudo nixos-rebuild switch --flake .";
     };
   };
 }

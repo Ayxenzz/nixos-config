@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, osConfig, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
@@ -9,9 +9,7 @@
   wayland.windowManager.mango.enable = true;
 
   xdg.configFile."mango" = {
-    source = config.lib.file.mkOutOfStoreSymlink
-      "${osConfig.mySystem.configDirectory}/config/mango/";
-
+    source = ../../config/mango;
     recursive = true;
   };
 

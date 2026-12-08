@@ -1,4 +1,4 @@
-{ pkgs, osConfig, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -9,11 +9,5 @@
     tree
   ];
 
-  programs.bash = {
-    enable = true;
-
-    shellAliases = {
-      nrsfc = "sudo nixos-rebuild switch --flake ${osConfig.mySystem.configDirectory}#nixos";
-    };
-  };
+  programs.bash.enable = true;
 }

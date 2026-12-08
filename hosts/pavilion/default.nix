@@ -5,9 +5,6 @@
     # Hardware
     ./hardware.nix
 
-    # Custom options
-    ../../modules/nixos/options.nix
-
     # User accounts
     ../../users/ban.nix
     ../../users/guest.nix
@@ -34,13 +31,6 @@ home-manager.users.guest.imports = [
   ../../user-config/guest/tools.nix
 ];
 
-
-
-
-
-
-
-  mySystem.configDirectory = "/home/ban/nixos-dotfiles";
 
   # Use the systemd-boot EFI boot loader.
   # boot.loader.systemd-boot.enable = true;
