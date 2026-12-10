@@ -44,6 +44,9 @@
   # Hardware detection
   hardware.facter.reportPath = ./facter.json;
 
+  # Keep Bluetooth available without automatically powering on the radio.
+  hardware.bluetooth.powerOnBoot = false;
+
   # Storage
   swapDevices = lib.mkForce [
     {
