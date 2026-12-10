@@ -6,11 +6,9 @@
   ];
 
   # Desktop compositor
-  wayland.windowManager.mango.enable = true;
-
-  xdg.configFile."mango" = {
-    source = ../../config/mango;
-    recursive = true;
+  wayland.windowManager.mango = {
+    enable = true;
+    extraConfig = builtins.readFile ../../config/mango/config.conf;
   };
 
   # Terminal emulator
