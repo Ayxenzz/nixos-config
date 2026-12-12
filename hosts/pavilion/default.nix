@@ -19,6 +19,7 @@
     ../../system-config/memory/oomd.nix
     ../../system-config/storage/tmpfs.nix
     ../../system-config/nix.nix
+    ../../system-config/gaming/steam.nix
   ];
 
   # User configurations
