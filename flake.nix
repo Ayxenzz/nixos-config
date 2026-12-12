@@ -6,6 +6,8 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts/17c9d6cdfc60c64f4ee8d306f9bc0b4ccb51481e";
 
+    import-tree.url = "github:denful/import-tree";
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -29,13 +31,7 @@
       {
         imports = [
           flake-parts.flakeModules.modules
-          ./system/audio/pipewire.nix
-          ./system/boot/systemd-boot-uefi.nix
-          ./system/networking/networkmanager.nix
-          ./system/nix.nix
-          ./system/memory/zram.nix
-          ./system/memory/oomd.nix
-          ./system/storage/tmpfs.nix
+          (inputs.import-tree ./system)
         ];
 
         systems = [ "x86_64-linux" ];
