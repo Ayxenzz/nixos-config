@@ -12,7 +12,6 @@
     # System configuration
     ../../system-config/boot/systemd-boot-uefi.nix
     ../../system-config/networking/network-manager.nix
-    ../../system-config/audio/pipewire.nix
     ../../system-config/graphics/intel-media.nix
     ../../system-config/desktop/fonts.nix
     ../../system-config/memory/zram.nix
