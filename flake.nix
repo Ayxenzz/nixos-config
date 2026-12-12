@@ -32,6 +32,7 @@
         imports = [
           flake-parts.flakeModules.modules
           (inputs.import-tree ./system)
+          (inputs.import-tree ./hardware)
         ];
 
         systems = [ "x86_64-linux" ];
@@ -45,7 +46,7 @@
 
           modules = [
             ./hosts/pavilion/default.nix
-
+            config.flake.modules.nixos.hardware-pavilion
             config.flake.modules.nixos.pipewire
             config.flake.modules.nixos.systemd-boot-uefi
             config.flake.modules.nixos.networkmanager
@@ -53,6 +54,9 @@
             config.flake.modules.nixos.zram
             config.flake.modules.nixos.oomd
             config.flake.modules.nixos.tmpfs
+            config.flake.modules.nixos.facter-policy
+            config.flake.modules.nixos.bluez
+            config.flake.modules.nixos.media
 
             home-manager.nixosModules.home-manager
             {

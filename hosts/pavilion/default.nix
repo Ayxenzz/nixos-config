@@ -1,16 +1,12 @@
-{ lib, ... }:
+{ ... }:
 
 {
   imports = [
-    # Hardware
-    ./hardware.nix
-
     # User accounts
     ../../users/ban.nix
     ../../users/guest.nix
 
     # System configuration
-    ../../system-config/graphics/intel-media.nix
     ../../system-config/desktop/fonts.nix
     ../../system-config/gaming/steam.nix
   ];
@@ -34,23 +30,6 @@
 
   # Machine identity
   networking.hostName = "nixos";
-
-  # Hardware detection
-  hardware.facter.reportPath = ./facter.json;
-
-  # Keep Bluetooth available without automatically powering on the radio.
-  hardware.bluetooth.powerOnBoot = false;
-
-  # Storage
-  swapDevices = lib.mkForce [
-    {
-      device = "/dev/disk/by-uuid/5b72d480-192c-4e4d-95f2-75204bb7cbf7";
-      priority = 10;
-    }
-  ];
-
-  # The installed drive does not support discard.
-  services.fstrim.enable = false;
 
   fileSystems."/".options = [ "noatime" ];
 
