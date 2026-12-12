@@ -30,6 +30,12 @@
         imports = [
           flake-parts.flakeModules.modules
           ./system/audio/pipewire.nix
+          ./system/boot/systemd-boot-uefi.nix
+          ./system/networking/networkmanager.nix
+          ./system/nix.nix
+          ./system/memory/zram.nix
+          ./system/memory/oomd.nix
+          ./system/storage/tmpfs.nix
         ];
 
         systems = [ "x86_64-linux" ];
@@ -45,6 +51,12 @@
             ./hosts/pavilion/default.nix
 
             config.flake.modules.nixos.pipewire
+            config.flake.modules.nixos.systemd-boot-uefi
+            config.flake.modules.nixos.networkmanager
+            config.flake.modules.nixos.nix
+            config.flake.modules.nixos.zram
+            config.flake.modules.nixos.oomd
+            config.flake.modules.nixos.tmpfs
 
             home-manager.nixosModules.home-manager
             {

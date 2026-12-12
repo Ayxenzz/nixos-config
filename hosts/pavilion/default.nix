@@ -10,14 +10,8 @@
     ../../users/guest.nix
 
     # System configuration
-    ../../system-config/boot/systemd-boot-uefi.nix
-    ../../system-config/networking/network-manager.nix
     ../../system-config/graphics/intel-media.nix
     ../../system-config/desktop/fonts.nix
-    ../../system-config/memory/zram.nix
-    ../../system-config/memory/oomd.nix
-    ../../system-config/storage/tmpfs.nix
-    ../../system-config/nix.nix
     ../../system-config/gaming/steam.nix
   ];
 
