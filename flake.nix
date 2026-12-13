@@ -33,6 +33,7 @@
           flake-parts.flakeModules.modules
           (inputs.import-tree ./system)
           (inputs.import-tree ./hardware)
+          (inputs.import-tree ./users)
         ];
 
         systems = [ "x86_64-linux" ];
@@ -57,6 +58,11 @@
             config.flake.modules.nixos.facter-policy
             config.flake.modules.nixos.bluez
             config.flake.modules.nixos.media
+
+            config.flake.modules.nixos.user-ban
+            config.flake.modules.nixos.ban-environment
+            config.flake.modules.nixos.ban-gaming
+            config.flake.modules.nixos.user-guest
 
             home-manager.nixosModules.home-manager
             {
