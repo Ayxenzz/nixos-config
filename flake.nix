@@ -62,6 +62,7 @@
             config.flake.modules.nixos.user-ban
             config.flake.modules.nixos.ban-environment
             config.flake.modules.nixos.ban-gaming
+            config.flake.modules.nixos.ban-ai
             config.flake.modules.nixos.user-guest
 
             home-manager.nixosModules.home-manager
